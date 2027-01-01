@@ -1,0 +1,9 @@
+.openai/
+.env*
+node_modules/
+__pycache__/
+.DS_Store
+*.dcm
+*.nii
+*.nii.gz
+*.soma
