@@ -36,6 +36,10 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 Open [localhost](http://127.0.0.1:8080/). For hosting, serve the prepared `dist/` directory over HTTPS with the `application/wasm` MIME type. No application server or API key is required.
 
+## Atlas rendering
+
+Open Viewer settings to compare classic and material lighting. Auto quality adjusts GPU resolution during sustained motion and restores full resolution at rest. See [the paired renders and benchmark](docs/gpu/ADR-25.md).
+
 ## How signals work
 
 Phone motion measures acceleration. Camera light samples green intensity. Only a compatible Bluetooth heart monitor supplies BPM. A USB receiver can send CSI amplitudes to RuField WASM. The browser cannot read WiFi CSI on its own. Imported files are unverified.

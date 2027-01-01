@@ -1,3 +1,5 @@
+import {QueueProbe} from './render-budget.js'
+import {surface} from './surface.js'
 import * as T from 'three/webgpu'
 import {attribute,positionView,positionWorld,normalView,vec3,dot,uniform,max,pow,abs,float} from 'three/tsl'
 import {GLTFLoader} from './vendor/gltf.js'
@@ -110,23 +112,25 @@ export function material(key,clipUniforms){
  const keyLight=max(dot(n,vec3(-.53,.72,.55).normalize()),0)
  const strip=max(dot(n,vec3(.88,.22,-.14).normalize()),0)
  const soft=max(dot(n,vec3(-.25,.38,.91).normalize()),0)
- const light=keyLight.mul(.98).add(z.mul(.055)).add(.052)
- const reflections=pow(soft,22).mul(.18).add(pow(soft,105).mul(.4)).mul(specularity)
- const rimLight=pow(float(1).sub(z),2.6).mul(1.16).add(pow(strip,3).mul(.33)).mul(halo)
+ const [fill,broad,tight,edge]=surface(key,'atlas').map(x=>uniform(x))
+ const bounce=max(dot(n,vec3(.58,-.68,.45).normalize()),0).mul(fill)
+ const light=keyLight.mul(.98).add(z.mul(.055)).add(.052).add(bounce)
+ const reflections=pow(soft,22).mul(broad).add(pow(soft,105).mul(tight)).mul(specularity)
+ const rimLight=pow(float(1).sub(z),2.6).mul(1.16).add(pow(strip,3).mul(.33)).mul(halo).mul(edge)
  const depth=positionView.z.add(4).mul(2.9).add(.91).clamp(.46,1.13)
  const cavity=attribute('cavity','float')
  m.colorNode=body.mul(light).add(aura.mul(rimLight.add(reflections))).mul(depth).mul(cavity)
  m.opacityNode=key==='skin'?a.mul(float(1).sub(z).pow(2.2).mul(3.9).add(.14)).min(.92):a
  const axis=clipUniforms?.axis??uniform(V()),limit=clipUniforms?.limit??uniform(1)
  m.maskNode=dot(positionWorld,axis).lessThanEqual(limit)
- m.userData={a,body,aura,halo,specularity,axis,limit,paint:{base,rim,alpha:1,look:'atlas'},rawAlpha:1}
+ m.userData={a,body,aura,halo,specularity,axis,limit,lobes:[fill,broad,tight,edge],paint:{profile:key,base,rim,alpha:1,look:'atlas'},rawAlpha:1}
  return m
 }
 export class Engine {
  constructor(el){
   this.el=el;this.scene=new T.Scene();this.camera=new T.OrthographicCamera(-1,1,1,-1,.001,12)
   this.ray=new T.Raycaster();this.parts={};this.jobs={};this.mode='auto'
-  this.look='atlas'
+  this.look='atlas';this.studio=true;this.adaptive=true;this.probe=new QueueProbe()
   this.materials=Object.fromEntries(Object.keys(palette).map(k=>[k,material(k)]))
  }
  setLook(look){
@@ -135,6 +139,8 @@ export class Engine {
   for(const [key,m] of Object.entries(this.materials)){
    const d=m.userData
    const [base,rim,gain]=looks[look][key]
+   d.paint.profile=this.studio?key:null
+   surface(key,look,this.studio).forEach((v,i)=>d.lobes[i].value=v)
    d.body.value.set(base);d.aura.value.set(rim)
    d.halo.value=look==='natural'?.29:look==='xray'?1.52:1
    d.specularity.value=look==='natural'?.35:look==='xray'?.72:1
@@ -163,7 +169,16 @@ export class Engine {
   this.w=this.el.clientWidth;this.h=this.el.clientHeight
   if(!this.renderer)return
   const dpr=Math.min(Math.max(devicePixelRatio||1,this.mode==="lite"?1:1.6),this.mode==='high'?3:this.mode==='lite'?1.25:2,Math.sqrt(6000000/(this.w*this.h)))
-  this.renderer.setSize(Math.round(this.w*dpr),Math.round(this.h*dpr),false)
+  this.probe.stop()
+  this.fullWidth=Math.max(1,Math.round(this.w*dpr))
+  this.fullHeight=Math.max(1,Math.round(this.h*dpr))
+  this.setResolution(1)
+ }
+ setResolution(scale){
+  const w=Math.max(1,Math.round(this.fullWidth*scale)),h=Math.max(1,Math.round(this.fullHeight*scale))
+  if(w===this.bufferW&&h===this.bufferH)return
+  this.bufferW=w;this.bufferH=h
+  this.renderer.setSize(w,h,false)
  }
  lite(){return this.mode==='auto'?this.cpu||matchMedia('(max-width: 760px)').matches||navigator.deviceMemory<4:this.mode==='lite'}
  async load(key,compact=this.lite()){
@@ -267,6 +282,9 @@ export class Engine {
    r.render(this.scene,c,interactive,this.w,this.h)
    return
   }
+  const adapt=interactive&&this.adaptive&&this.mode==='auto'
+  if(!adapt&&this.probe.frames)this.probe.stop()
+  if(this.fullWidth)this.setResolution(adapt?this.probe.budget.scale:1)
   r.clear()
   // One render call draws every visible mesh on a camera layer. Materials
   // with the same order must share depth, including learning scene batches.
@@ -277,6 +295,7 @@ export class Engine {
    order=m.renderOrder;c.layers.set(order);r.render(this.scene,c)
   }
   c.layers.enableAll()
+  if(adapt)this.probe.afterFrame(r.backend)
  }
  pick(x,y,layer){
   this.ray.setFromCamera({x:2*x/this.w-1,y:1-2*y/this.h},this.camera)

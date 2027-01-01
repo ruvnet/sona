@@ -510,8 +510,14 @@ function info(){
 }
 bind('about',info)
 bind('config',()=>{
- popup('Viewer settings','<label class="option">Geometry quality<select id="quality"><option value="auto">Auto</option><option value="high">High</option><option value="lite">Light</option></select></label><label class="option">Reference grid<input id="gridCheck" type="checkbox"></label><label class="option">Structure labels<input id="pinCheck" type="checkbox"></label><button class="option" id="savedMenu">Saved views '+ic('Bookmark')+'</button><button class="option" id="settingsAbout">Atlas info and credits '+ic('Info')+'</button><div class="meta">'+engine.backend+' · '+(catalog?.engine||'Local search')+'</div>')
+ popup('Viewer settings','<label class="option">Geometry quality<select id="quality"><option value="auto">Auto</option><option value="high">High</option><option value="lite">Light</option></select></label><label class="option">Material lighting<input id="lightCheck" type="checkbox"></label>'+(engine.cpu?'':'<label class="option">Adaptive resolution in Auto<input id="adaptCheck" type="checkbox"></label>')+'<label class="option">Reference grid<input id="gridCheck" type="checkbox"></label><label class="option">Structure labels<input id="pinCheck" type="checkbox"></label><button class="option" id="savedMenu">Saved views '+ic('Bookmark')+'</button><button class="option" id="settingsAbout">Atlas info and credits '+ic('Info')+'</button><div class="meta">'+engine.backend+' · '+(catalog?.engine||'Local search')+'</div>')
  $('savedMenu').disabled=!ready
+ $('lightCheck').checked=engine.studio
+ $('lightCheck').onchange=e=>{engine.studio=e.target.checked;engine.setLook(engine.look);schedule()}
+ if(!engine.cpu){
+  $('adaptCheck').checked=engine.adaptive
+  $('adaptCheck').onchange=e=>{engine.adaptive=e.target.checked;schedule()}
+ }
  $('quality').value=engine.mode
  $('quality').onchange=e=>{stopCycle();stopMeasure();engine.mode=e.target.value;engine.resize();keys.filter(k=>layers[k].on).forEach(ensure);toast('Updating geometry')}
  $('gridCheck').checked=showGrid;$('gridCheck').onchange=e=>{$('grid').hidden=$('rings').hidden=!(showGrid=e.target.checked)}
@@ -606,7 +612,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='0')home()
  if(e.target.tagName!=='INPUT'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){state.yaw+=e.key==='ArrowLeft'?10:-10;schedule()}
 })
-document.addEventListener('visibilitychange',()=>{if(document.hidden){study?.pause();spin(false);stopSweep();if(tour)pauseTour(true);if(cycle)pauseCycle(true)}})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){engine.probe.stop();study?.pause();spin(false);stopSweep();if(tour)pauseTour(true);if(cycle)pauseCycle(true)}})
 mode('orbit');pressed('labels',true);pressed('spin',false);pressed('cut',false)
 document.querySelectorAll('button[aria-label]').forEach(b=>b.title=b.getAttribute('aria-label'))
 function setAction(id,label){

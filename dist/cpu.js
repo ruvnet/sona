@@ -1,3 +1,4 @@
+import {surface} from './surface.js'
 // Orthographic fallback for machines without WebGPU and WebGL2.
 // The normal table keeps the fragment loop small. Project the visible hemisphere
 // with r² = 1 - nz to retain precision along silhouettes, then interpolate per pixel.
@@ -6,7 +7,7 @@ for (let i=0; i<srgb.length; i++) {
   const v=i/4096
   srgb[i]=Math.round(255*(v<=.0031308 ? 12.92*v : 1.055*v**(1/2.4)-.055))
 }
-const reflections=new Float32Array(65536)
+const broad=new Float32Array(65536),tight=new Float32Array(65536),fill=new Float32Array(65536)
 const shade = new Float32Array(65536), edge = new Float32Array(65536), shell = new Float32Array(65536)
 for (let i=0; i<65536; i++) {
   const a=((i&255)-127.5)/127.5, b=((i>>>8)-127.5)/127.5
@@ -17,7 +18,9 @@ for (let i=0; i<65536; i++) {
   shell[i]=.14+3.9*(1-z)**2.2
   shade[i]=4096*(.052+.98*Math.max(normalLight,0)+.055*z)
   edge[i]=4096*(1.16*(1-z)**2.6+.33*Math.max(strip,0)**3)
-  reflections[i]=4096*(.18*Math.max(normalSpec,0)**22+.4*Math.max(normalSpec,0)**105)
+  broad[i]=4096*Math.max(normalSpec,0)**22
+  tight[i]=4096*Math.max(normalSpec,0)**105
+  fill[i]=4096*Math.max(0,(.58*x-.68*y+.45*z)/Math.hypot(.58,.68,.45))
 }
 
 const linear=n=>n<11 ? n/(255*12.92) : ((n/255+.055)/1.055)**2.4
@@ -40,15 +43,16 @@ function skinOpacity(table,alpha) {
 }
 
 const tables=new Map()
-function materialTable(base,rim,look='atlas') {
-  const key=base+'|'+rim+'|'+look
+function materialTable(base,rim,look='atlas',profile) {
+  const key=base+'|'+rim+'|'+look+'|'+profile
   if (tables.has(key)) return tables.get(key)
   const [r,g,b]=channels(base), [rr,rg,rb]=channels(rim)
   const halo=look==='natural'?.29:look==='xray'?1.52:1
   const gloss=look==='natural'?.35:look==='xray'?.72:1
+  const [bounce,soft,peak,edgeGain]=surface(profile,look)
   const table=new Uint32Array(65536)
   for (let i=0; i<table.length; i++) {
-    const k=shade[i], l=edge[i]*halo+reflections[i]*gloss
+    const k=shade[i]+fill[i]*bounce, l=edge[i]*halo*edgeGain+Math.fround(broad[i]*soft+tight[i]*peak)*gloss
     table[i]=srgb[Math.min(4096,r*k+rr*l)|0] |
             (srgb[Math.min(4096,g*k+rg*l)|0]<<8) |
             (srgb[Math.min(4096,b*k+rb*l)|0]<<16)
@@ -183,7 +187,7 @@ function rasterize(target,mesh,paint) {
   const {width:w,height:h,depth,front,covered,vertices:p}=target
   const cut=target.plane
   const skin=mesh.name==='skin'
-  const lut=materialTable(paint.base,paint.rim,paint.look)
+  const lut=materialTable(paint.base,paint.rim,paint.look,paint.profile)
   const table=skin?skinOpacity(lut,paint.alpha):lut
   const opacity=skin?0:Math.min(255,Math.round(paint.alpha*255))<<24
   const {index,drawRange,attributes}=mesh.geometry

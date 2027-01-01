@@ -20,6 +20,7 @@ const { GLTFLoader }=await import('../../dist/vendor/gltf.js')
 const { Engine,V,palette,joinMeshes }=await import('../../dist/engine.js')
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const engine=new Engine({})
+engine.studio=false;engine.setLook("atlas") // Compare classic lighting with the historical rasterizer.
 const width=1400,height=1000
 engine.w=width
 engine.h=height

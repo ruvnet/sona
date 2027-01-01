@@ -163,6 +163,27 @@ try {
   engine.setLook('atlas')
   const restored=await capture('Atlas restored',heart)
   assert.deepEqual(body,restored)
+  if(process.argv.includes('--budget')&&device){
+    // Isolate pixel cost from the timing policy. Force each tier at matched poses.
+    const times=[[],[]]
+    let referencePick
+    for(let i=-1;i<6;i++)for(const tier of (i%2?[2,0]:[0,2])){
+      nextFrame?.(performance.now())
+      engine.orient({...state,yaw:i*4})
+      engine.probe.budget.level=tier
+      const t=performance.now()
+      engine.draw(true)
+      await device.queue.onSubmittedWorkDone()
+      if(i>=0)times[tier/2].push(+(performance.now()-t).toFixed(2))
+      assert.equal(canvas.width,Math.round(w*(tier?.7:1)))
+      const hit=engine.pick(...engine.project(V(...heart.center)),'organs')
+      if(tier===(i%2?2:0))referencePick=hit
+      else assert.equal(hit,referencePick)
+    }
+    console.log('Paired motion ms',JSON.stringify(times))
+    assert.deepEqual(await capture('Restored after motion',heart),body)
+    assert.equal(canvas.width,w)
+  }
   engine.section('x',0)
   const section=await capture('Cutaway',heart)
   assert(section.coverage>body.coverage*.4 && section.coverage<body.coverage*.6)
