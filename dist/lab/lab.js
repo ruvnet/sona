@@ -1,3 +1,4 @@
+import {readPacket,packet} from './exchange.js'
 import {camera,monitor,serial,acceleration,liveField} from './sensors.js'
 import {wasm,build,replay,unpack,digest} from './core.js'
 import {locked,seal,unseal,compatible,render} from './compare.js'
@@ -46,7 +47,7 @@ const template=`
 <section>
  <div class="labRow"><h3>Signals</h3><strong id="origin" role="status">Disconnected</strong></div>
  <div id="signalBox"><canvas width="900" height="236" aria-label="Signal history"></canvas><div id="fieldValue">No readings</div></div>
- <p id="fieldStats">Choose a device or open a CSI recording.</p>
+ <p id="fieldStats">Choose a device, CSI recording or Helix file.</p>
  <div class="labRow" id="inputs"><button id="motion">Phone motion</button><button id="camera">Camera light</button><button id="heart">Heart monitor</button><button id="usb">USB CSI</button></div>
  <button id="stopSensor" class="accent" hidden>Stop capture</button>
  <p id="fieldHelp"></p>
@@ -56,11 +57,14 @@ const template=`
  <input type="range" min="0" value="0" id="frame" aria-label="Recording frame">
  <div class="labRow"><button id="playField">Play</button><label>Speed<select id="rate"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
  </div>
+ <div class="labRow"><button id="openHelix">Open Helix file</button><button id="saveHelix" disabled>Save for Helix</button></div>
+ <input hidden type="file" id="helixFile" accept=".json,application/json">
+ <p><a href="https://ruvnet.github.io/helix/ui/signals.html" target="_blank" rel="noreferrer noopener">Helix signal viewer ↗</a> · Exchange one recording as unencrypted JSON. Contains readings and elapsed seconds only. Imported files are unverified. Keep downloads private.</p>
  <details><summary>CSI settings and device support</summary>
  <div class="labRow"><label>Baseline frames<select id="base"><option>4</option><option selected>16</option><option>32</option></select></label><label>USB baud<select id="baud"><option>115200</option><option>460800</option><option>921600</option></select></label></div>
  <p id="support"></p><p>USB requires a CSI receiver sending RuField JSONL. Use increasing timestamps in seconds and equal length amplitude arrays. Keep the room still during baseline. Up to 4 MB and 12,000 frames. The browser cannot read WiFi CSI directly. Neither device nor file provenance is authenticated.</p>
  </details>
- <p>Camera light measures average green intensity at the center of each frame. No images are saved. Heart rate comes only from a Bluetooth Heart Rate Service device. Capture stays in this tab and stops after 60 seconds or when you leave Field. Starting a new source clears the previous trace. No link to scan anatomy.</p>
+ <p>Camera light measures average green intensity at the center of each frame. No images are saved. Live heart rate comes only from a Bluetooth Heart Rate Service device. Capture stays in this tab and stops after 60 seconds or when you leave Field. Starting a new source clears the previous trace. No link to scan anatomy.</p>
 </section>
 <section>
  <h3>Evidence inspector</h3><div id="sources"></div>
@@ -269,6 +273,7 @@ export function createLab(dialog,api){
  const info={
   motion:['Motion','m/s²','Acceleration magnitude without gravity. Move your phone to see a change.'],
   camera:['Camera','green / 255','Change the light in front of the camera. This measures brightness only.'],
+  rest:['Resting heart rate','bpm','Resting observations from a file. This graph is not an ECG.'],
   heart:['Heart monitor','bpm','Reported heart rate only. This graph is not an ECG.'],
   usb:['USB CSI','deviation','RuField deviation from baseline. This measures radio variation only.'],
   file:['CSI file','deviation','Imported recording. Origin and contents are unverified.']
@@ -281,7 +286,8 @@ export function createLab(dialog,api){
   $('inputs').hidden=!!sensorController
   $('stopSensor').hidden=!sensorController
   $('discard').disabled=!stream&&!sensorController
-  $('importField').disabled=!!sensorController
+  $('saveHelix').disabled=!!sensorController||!stream
+  $('openHelix').disabled=$('importField').disabled=!!sensorController
   $('replayControls').hidden=!!sensorController||!stream
   $('base').disabled=$('baud').disabled=!!sensorController
  }
@@ -290,10 +296,10 @@ export function createLab(dialog,api){
   sensorController?.abort();sensorController=null
   if(pending){cancelAnimationFrame(pending);pending=0;draw()}
   cancelAnimationFrame(playing);playing=0;text('playField','Play')
-  source=stream?info[stream.kind][0]+(stream.kind==='file'?' · Unverified':' · Recorded'):''
+  source=stream?stream.exchange?'Helix · Unverified':info[stream.kind][0]+(stream.kind==='file'?' · Unverified':' · Recorded'):''
   text('origin',source||'Disconnected')
-  if(stream)text('fieldStats',stream.t.length+' samples · '+stream.t.at(-1).toFixed(2)+' s · Recorded in sample order')
-  else text('fieldStats','Choose a device or open a CSI recording.')
+  if(stream)text('fieldStats',stream.t.length+' samples · '+stream.t.at(-1).toFixed(2)+' s · Sample order'+(stream.t.at(-1)>60?' · Replay compressed to 60 s at 1×':''))
+  else text('fieldStats','Choose a device, CSI recording or Helix file.')
   controls()
  }
  function clear(){
@@ -319,9 +325,9 @@ export function createLab(dialog,api){
  function show(data,label){
   stream=data;source=label;text('origin',label)
   const [name,,help]=info[data.kind]
-  text('fieldHelp',help);canvas.setAttribute('aria-label',name+' by sample order')
-  $('frame').max=data.t.length-1;$('frame').value=data.kind==='file'?0:data.t.length-1
-  controls();if(data.kind==='usb'){if(!pending)pending=requestAnimationFrame(()=>{pending=0;draw()})}else draw()
+  text('fieldHelp',data.exchange?name+' · Imported values only. Source and timing are unverified.':help);canvas.setAttribute('aria-label',name+' by sample order')
+  $('frame').max=data.t.length-1;$('frame').value=data.exchange||data.kind==='file'?0:data.t.length-1
+  controls();if(data.kind==='usb'&&!data.exchange){if(!pending)pending=requestAnimationFrame(()=>{pending=0;draw()})}else draw()
  }
  async function begin(kind){
   clear()
@@ -398,15 +404,33 @@ export function createLab(dialog,api){
   const a=stream.t;let i=+$('frame').value;if(i===a.length-1)i=0
   const t0=performance.now(),offset=a[i];text('playField','Pause')
   function tick(t){
-   const time=offset+(t-t0)*+$('rate').value/1000
+   const time=offset+(t-t0)*+$('rate').value*Math.max(1,a.at(-1)/60)/1000
+   const prev=i
    while(i<a.length-1&&a[i+1]<=time)i++
-   $('frame').value=i;draw()
+   if(prev!==i||+$('frame').value!==i){$('frame').value=i;draw()}
    if(i===a.length-1)return stop()
    playing=requestAnimationFrame(tick)
   }
   playing=requestAnimationFrame(tick)
  }
  $('rate').onchange=stop
+ $('openHelix').onclick=()=>$('helixFile').click()
+ $('helixFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value=''
+  if(!f||sensorController)return
+  clear();const id=token
+  try{
+   const data=await readPacket(f,'helix')
+   if(id!==token)return
+   show({...data,exchange:true},'Helix · Unverified')
+   stop()
+  }catch{if(id===token)msg('Choose a Helix signal JSON file up to 1 MB with at most 12,000 samples.')}
+ }
+ $('saveHelix').onclick=()=>{
+  if(!stream||sensorController)return
+  try{save(JSON.stringify(packet(stream,'soma')),'soma.signal.json')}
+  catch{msg('Cannot save. Check the sample values and duration.')}
+ }
  $('importField').onclick=()=>$('csiFile').click()
  $('csiFile').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return

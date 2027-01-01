@@ -8,7 +8,7 @@
 <script type="module" src="launch.js"></script>
 <script>
 {
- const imaging=['#imaging','#phantom','#segments'].includes(location.hash);
+ const imaging=['#imaging','#phantom','#segments','#signals','#lab','#compare','#volume','#volumeCT','#oblique','#obliqueCT'].includes(location.hash);
  const modules=location.hash==='#photo'?['photo/index.js','photo/warp.js']:imaging?['mri/index.js','mri/volume.js','mri/window.js']:['app.js','engine.js','vendor/three.core.min.js','vendor/three.webgpu.min.js'];
  for(const path of modules){
    const link=document.createElement('link');link.rel='modulepreload';link.href='./'+path;

@@ -6,6 +6,12 @@
 
 SOMA 13 is a browser workspace for exploring anatomy, inspecting scans and recording device signals. Start with a structure in the atlas, follow a guided function, or inspect the same point across several views of a scan. The atlas, reference MRI and sensor traces are independent. SOMA does not register them to a person.
 
+## Helix signal exchange
+
+In this checkout, open `/#signals`. Stop a device recording and choose **Save for Helix**. Open it in the companion [Helix](https://github.com/ruvnet/helix) signal viewer. Select **Save for SOMA** there and **Open Helix file** here. Helix can also extract heart rate and resting heart rate separately from supported Apple Health and FHIR files.
+
+Downloads are unencrypted. The viewer accepts at most 12,000 samples per trace. Imported files are unverified and never assigned to an anatomical structure. [ADR 26](docs/lab/ADR-26.md) describes the format and verification.
+
 **For education and research only.** Clinical accuracy and diagnostic use have not been validated.
 
 ## Explore

@@ -13,6 +13,7 @@ The linked records preserve the reasons behind each release. Where historical in
 | [23](lab/ADR-23.md) | Require a device or file for every signal. This supersedes the original simulated Field example. |
 | [24](ADR-24.md) | Reproduce the hosted release from a standalone Git checkout |
 | [25](gpu/ADR-25.md) | Lighting by material and adaptive resolution during motion |
+| [26](lab/ADR-26.md) | Exchange one unverified signal with Helix |
 
 ## Implementation records
 
