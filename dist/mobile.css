@@ -1,0 +1,100 @@
+#phoneImaging,#phoneMenu,#phoneTools,#detailExpand,#jumpStudy,#openLayers span,.actions .shortName{display:none}
+@media(min-width:1051px) and (max-width:1610px){
+ header nav.pill button{padding:0 10px}
+ .brand span,#search span,#search kbd{display:none}
+ #search{padding:0 10px;margin:0}
+}
+@media(min-width:851px) and (max-width:1110px){
+ header nav.pill button{padding:0 9px}
+ header nav.pill svg.ic{display:none}
+ .toptools{gap:2px}
+ #full{display:none}
+}
+@media(max-width:850px) and (min-height:481px),(max-width:620px){
+ :root{--header:calc(56px + env(safe-area-inset-top));--footer:calc(64px + env(safe-area-inset-bottom));--gap:12px}
+ #app>header{flex-wrap:nowrap;gap:8px;padding:env(safe-area-inset-top) 12px 0;box-shadow:none;border-color:#1c3345}
+ .brand img{width:28px}.brand b{display:block;font-size:18px;letter-spacing:.14em}.brand{gap:8px}
+ .toptools{gap:1px}
+ .toptools #phoneImaging,.toptools #phoneMenu,.toptools #search{display:inline-flex;width:44px;height:44px;min-width:44px;padding:0}
+ .toptools #search svg.ic,.toptools #phoneImaging svg.ic,.toptools #phoneMenu svg.ic{width:22px;height:22px}
+ .toptools #saves,.toptools #config,.toptools #full,header nav #mri,header nav #tours{display:none}
+ #app header nav.pill{width:100%;position:fixed;top:auto;bottom:0;left:0;right:0;transform:none;max-width:none;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;gap:0;padding:0 max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left));height:var(--footer);border-radius:0;border:none;border-top:1px solid #1e3545;background:#081421;box-shadow:0 -6px 28px #0002}
+ #app header nav.pill button{position:relative;flex-direction:column;gap:5px;background:none;box-shadow:none;min-height:58px;min-width:0;padding:0 1px;font-size:clamp(11px,3.12vw,13px);border-radius:0;color:#a4b6c9;line-height:1.18}
+ #app header nav.pill button.on{color:#68e6fa;background:linear-gradient(180deg,#27d8ff14,transparent)}
+ #app header nav.pill button.on:before{content:'';position:absolute;inset:-3px 25% auto;height:2px;border-radius:2px;box-shadow:0 0 12px #50d7ff7d;background:#51e6ff}
+ #app header nav.pill svg.ic{display:block;width:23px;height:23px}
+ #app header nav.pill button#photoTab{color:#daf6ff}
+ #modal{width:min(100vw,500px);max-width:100%;margin:auto auto 0;inset:0;border-radius:21px 21px 0 0;padding:14px 17px calc(20px + env(safe-area-inset-bottom));max-height:88dvh}
+ #modal:has(#query){margin:max(env(safe-area-inset-top),6px) auto auto;border-radius:18px;max-height:80dvh}
+ #modal #exit,#hideLayers,#resetLayers{min-width:44px;min-height:44px}
+ #modal .topline{margin-bottom:8px}
+ #modal h2{font-size:21px;font-family:Space}
+ .phoneActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .phoneActions button{justify-content:flex-start;text-align:left;padding:11px;min-height:50px;color:#daecf7;font-size:15px;border-radius:12px;background:#122637}
+ .phoneActions button .ic{color:#79dff0;width:19px;height:19px}
+ .phoneActions span{flex:1}
+ #modal #results button{min-height:54px;padding:7px 0;font-size:15px}
+ main:not(.learning) #openLayers,main:not(.learning) #phoneTools{width:auto;display:flex;position:absolute;top:10px;padding:0 13px;gap:7px;font:540 14px Inter;height:44px;color:#d5e8f2;background:#091927ed;border-color:#29475b;box-shadow:0 2px 8px #07111944;border-radius:14px;z-index:3}
+ main:not(.learning) #phoneTools{right:10px}
+ #openLayers{left:10px}
+ #openLayers span{display:block}
+ #openLayers svg.ic,#phoneTools svg.ic{color:var(--a);width:19px;height:19px}
+ main #layers.show+#openLayers,main:has(#section:not([hidden])) #phoneTools,main:has(#journey:not([hidden])) #phoneTools{display:none}
+ #layers.show{height:auto;max-height:calc(100% - 16px);left:8px;top:8px;width:min(340px,calc(100% - 16px));padding:9px 12px;overflow-y:auto;overscroll-behavior:contain;background:#0c1b2bf7}
+ #layers.show #rows{max-height:none;flex-shrink:0}
+ #layers.show .row{height:48px}#layers.show .row button{min-height:44px}
+ #layers.show .row button:first-child{font-size:15px}
+ #layers.show .eye{min-width:44px}
+ #layers.show .title{padding:0 0 4px;gap:6px}
+ #layers.show h2{font-size:18px}
+ #layers.show .opacity{padding:9px 7px}
+ #layers.show #looks button{height:64px;font-size:13px}
+ #toolbox,#controls{display:none}
+ #journey{bottom:10px}
+ #phoneTools.panel,#detail.panel,#openLayers.panel{backdrop-filter:blur(14px)}
+ #toast{max-width:85%;top:21%}
+ #section{right:10px;top:10px}
+}
+@media(max-width:680px) and (min-height:481px),(max-width:620px){
+ #detail.panel{width:calc(100% - 20px);max-width:490px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:7px 3px;padding:9px 10px 10px;bottom:10px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,#11283af5,#0a1927f5);border:1px solid #2a4557;border-radius:18px;max-height:68%;overflow:auto;overscroll-behavior:contain;z-index:3}
+ #detail .detailtop{grid-row:1;grid-column:2;align-self:start;gap:0}
+ #detail .detailtop button{display:flex;min-width:42px;min-height:44px;margin:0;color:#a7cadd}
+ #detail .detailtop svg.ic{width:19px;height:19px}
+ #detail .hero{grid-column:1;grid-row:1;gap:11px;cursor:pointer}
+ #detail .hero img{height:45px;width:45px;border-radius:11px;background:#18344990;flex:none}
+ #detail .hero h1,#detail .hero h1.long{font-size:19px;max-height:44px;margin:0 0 3px;letter-spacing:-.02em}
+ #detail .hero h1.long{font-size:16px;line-height:1.22}
+ #detail .hero .subtitle{font-size:13px}
+ #detail .actions{grid-column:1/-1;display:flex;gap:7px;margin:0;padding:0;flex-wrap:nowrap}
+ #detail .actions button,#detail #animatePart,#detail #brainMRI{flex:1;min-width:0;min-height:44px;padding:0 6px;gap:6px;font-size:14px;border-radius:11px}
+ #detail #animatePart,#detail #brainMRI{flex-grow:1.18}
+ #detail .actions button span{display:inline}
+ #detail .actions #animatePart .fullName{display:none}
+ #detail .actions button svg.ic{width:17px;height:17px}
+ #detail.expanded p{display:block;grid-column:1/-1;font-size:16px;padding:5px}
+ #detail.expanded #detailExpand svg.ic{transform:rotate(180deg)}
+ #detail.expanded #jumpStudy{display:flex;grid-column:1/-1;color:#8de3f5;font-size:15px;min-height:44px}
+ #detail.expanded .hero h1.long{max-height:none}
+ #cycleBar,#measureBar{max-width:calc(100% - 20px);width:min(475px,94vw);padding:6px 9px;bottom:139px;z-index:4}
+ main:has(#detail[hidden]) #measureBar{bottom:10px}
+ #cycleBar button,#measureBar button{min-width:37px;min-height:44px}
+ #pins .pin{font-size:13px;min-height:33px}
+ #phNotes{margin:auto}
+}
+@media(max-width:370px){
+ .phoneActions button{font-size:13px;padding:7px;gap:6px}
+ #detail .actions button,#detail #animatePart,#detail #brainMRI{font-size:13px;gap:4px}
+ #detail .actions .ic{display:none}
+ #detail .detailtop button{min-width:37px}
+}
+@media(max-height:500px) and (min-width:621px) and (max-width:850px){
+ header nav.pill button{font-size:12px;padding:0 4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #modal[open] .phoneActions,#phView{animation:appear .24s ease-out}
+}
+#app header #mirrorTab{width:auto;min-height:41px;padding:0 10px;background:#0c3041;color:#80e8fb;font-size:13px}
+@media(max-width:1320px){#app header #mirrorTab{font-size:0;gap:0;width:39px}#app .brand span{display:none}}
+@media(max-width:850px){#app header #mirrorTab{font-size:12px;gap:6px;width:auto}#app header #mirrorTab svg{width:17px;height:17px}}
+@media(max-width:398px){#app header #mirrorTab{font-size:0;gap:0;width:37px}#app header #mirrorTab svg{width:20px;height:20px}#app>header{padding-left:8px;padding-right:7px}}
+@media(max-width:345px){#app header #mirrorTab{display:none}}

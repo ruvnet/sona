@@ -1,0 +1,64 @@
+SOMA pose alignment assets
+
+Google MoveNet SinglePose Lightning version 4. Apache License 2.0.
+Model card https://storage.googleapis.com/movenet/MoveNet.SinglePose%20Model%20Card.pdf
+Source https://tfhub.dev/google/movenet/singlepose/lightning/4
+TensorFlow.js conversion by Vladimir Mandic, distributed in @vladmandic/human 3.3.6.
+The two movenet-lightning files are unmodified. Conversion license in CONVERTER.txt.
+
+TensorFlow.js 4.22.0. Copyright Google LLC and the TensorFlow Authors.
+Core, Converter, CPU and WASM backends. Apache License 2.0.
+https://github.com/tensorflow/tfjs
+Long.js 4.0.0 by Daniel Wirtz. Apache License 2.0.
+https://github.com/dcodeIO/long.js
+Apache terms in LICENSE.txt. The JS dependencies have been bundled and minified
+with esbuild 0.28.2 for worker.js. The WASM binaries are unchanged.
+
+seedrandom 3.0.5 including Alea
+https://github.com/davidbau/seedrandom
+Copyright 2019 David Bau.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+A port of an algorithm by Johannes Baagøe <baagoe@baagoe.com>, 2010
+http://baagoe.com/en/RandomMusings/javascript/
+https://github.com/nquinlan/better-random-numbers-for-javascript-mirror
+Original work is under MIT license -
+
+Copyright (C) 2010 by Johannes Baagøe <baagoe@baagoe.org>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+

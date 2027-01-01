@@ -1,0 +1,45 @@
+MNI ICBM 152 nonlinear 2009a reference volumes
+Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
+
+Source and license
+https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009
+These data may be used, copied, modified and redistributed with the copyright notice above. Provided as is, with no warranties. Authors disclaim responsibility for any damage or injury from use or misuse.
+
+References
+Fonov et al. (2011). https://doi.org/10.1016/j.neuroimage.2010.07.033
+Fonov et al. (2009). https://doi.org/10.1016/S1053-8119(09)70884-5
+Collins et al. (1999). https://doi.org/10.1007/3-540-48714-X_16
+
+The 1 mm T1 reference and gray and white matter maps come from Nilearn 0.14.1.
+https://pypi.org/project/nilearn/0.14.1/
+Unchanged NIfTI data in gzip containers
+t1.bin    nilearn/datasets/data/mni_icbm152_t1_tal_nlin_sym_09a_converted.nii.gz
+gm.bin    nilearn/datasets/data/mni_icbm152_gm_tal_nlin_sym_09a_converted.nii.gz
+wm.bin    nilearn/datasets/data/mni_icbm152_wm_tal_nlin_sym_09a_converted.nii.gz
+
+Copyright (c) The nilearn developers.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. Neither the name of the University nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.

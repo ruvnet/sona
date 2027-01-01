@@ -1,0 +1,57 @@
+.viewer{container-type:inline-size}
+.measures{margin-left:auto;display:flex;gap:5px;align-items:center}
+.measures button{padding:0 10px;gap:6px;min-width:36px}
+.measures #ruler{margin:0}
+.measures button[aria-pressed=true],.measures #ruler[aria-pressed=true]{color:#ffe8ab;background:#473820;border-color:#967844}
+.measures button#toLedger{color:var(--cyan);padding:0 8px}
+#toLedger b,.measure-head b{font:13px Mono,monospace}
+.transport .hint{overflow:hidden;text-overflow:ellipsis}
+.tape ellipse{stroke:#ffd879;stroke-width:2;fill:#ffd8790c}
+.measure{max-width:98%;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#measureStatus{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.stage:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.measuring .stage:focus-visible :is(.v,.h){display:block;opacity:.9}
+#measurements{padding:14px;border-top:1px solid var(--line);min-width:0}
+#measurements:empty{display:none}
+.measure-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.measure-head b{background:#123548;color:var(--cyan);border-radius:6px;padding:3px 7px}
+.measure-list{display:grid;gap:7px;max-height:280px;overflow:auto;scrollbar-width:thin}
+.measure-row{display:flex;align-items:stretch;border:1px solid #254258;border-radius:9px;background:#071824}
+.measure-row button{background:none;border:0;font-size:13px}
+.measure-row .jump{text-align:left;flex:1;display:flex;flex-direction:column;gap:4px;align-items:start;padding:9px;min-width:0;overflow-wrap:anywhere;border-radius:8px 0 0 8px}
+.measure-row .jump span{font-size:12px;color:#b3cadc}
+.measure-row .jump b{font:14px Mono,monospace;color:#ffdc88}
+.measure-row .jump .roi-values{white-space:pre-line;font-size:13px;color:#c6d9e7}
+.measure-row .jump[aria-pressed=true]{background:#0e3143}
+.measure-row .remove{padding:0 4px;color:#9eb4c7;min-width:34px;border-radius:0 8px 8px 0}
+.measure-row .remove:hover{color:#ffab98;background:#3d2229}
+.measure-row .jump:hover{background:#142e40}
+.measure-row button:focus-visible{outline-offset:-2px}
+@container (max-width:860px){
+  .transport .hint{display:none}
+  .measures button{padding:0 8px}
+}
+@container (max-width:696px){
+  .transport{padding:5px;gap:5px}
+  .transport .sequence{gap:2px}
+  .transport .sequence button{min-width:32px}
+  .measures button span,.transport #ruler span{display:none}
+  .measures button,.measures #ruler{min-width:36px;padding:0 6px}
+  .measures{gap:3px}
+  .transport select{padding:0 20px 0 7px;background-position:right 5px center;font-size:13px}
+}
+@container (max-width:489px){
+  .transport{flex-wrap:wrap;justify-content:space-between}
+  .transport .measures{flex-basis:100%;gap:4px}
+  .transport .measures button span,.transport .measures #ruler span{display:inline}
+  .transport .measures button,.transport .measures #ruler{flex:1;gap:4px;padding:0 3px;font-size:13px}
+  .transport .measures button#toLedger{flex:0 0 auto}
+  .transport .sequence button:not(#play){display:flex}
+  .transport .sequence{gap:2px}
+  .transport .sequence button:not(#play){min-width:30px}
+  .transport select{font-size:13px;flex:1}
+}
+@container (max-width:301px){
+  .transport .sequence button:not(#play){display:none}
+  .transport .measures button:not(#toLedger) svg{display:none}
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06111e"><title>SOMA | Body Mirror</title><link rel="icon" href="mark.svg">
+<script type="importmap">{"imports":{"three":"./vendor/three.webgpu.min.js","three/webgpu":"./vendor/three.webgpu.min.js","three/tsl":"./vendor/three.tsl.min.js"}}</script>
+<link rel="stylesheet" href="./mirror/view.css">
+<link rel="preload" href="fonts/body.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="./mirror/index.js"></script>
+</head><body>
+<header>
+ <a class="brand" href="./" title="Back to the atlas"><img src="mark.svg" alt=""> SOMA</a>
+ <nav><button id="model" class="on"><i data-ic="Cuboid"></i>3D body</button><button id="camera"><i data-ic="ScanFace"></i>Live mirror</button><a href="./#segments"><i data-ic="ScanLine"></i>Scans</a></nav>
+ <div class="extras"><button id="how" title="About Body Mirror" aria-label="About Body Mirror"><i data-ic="Info"></i></button><a href="./" class="return"><i data-ic="ChevronLeft"></i>Atlas</a></div>
+</header>
+<main>
+ <section id="viewport" aria-label="Body Mirror">
+  <div id="floor"></div><div id="ruler"></div>
+  <div id="scene">
+   <div id="feed"></div><div id="geometry" tabindex="0" aria-label="3D view. Drag to orbit. Pinch or scroll to zoom. Arrow keys rotate."></div>
+   <canvas id="ink"></canvas>
+  </div>
+  <div id="tag"><span></span><b id="sourceName">Example</b></div>
+  <div class="hud" id="bearing"></div>
+  <div id="viewTools">
+   <button id="plus" aria-label="Zoom in"><i data-ic="Plus"></i></button>
+   <button id="minus" aria-label="Zoom out"><i data-ic="Minus"></i></button>
+   <button id="center" aria-label="Reset view"><i data-ic="Focus"></i></button>
+   <button id="orbit" aria-label="Auto rotate" aria-pressed="false"><i data-ic="Rotate3D"></i></button>
+   <button id="joints" aria-label="Show landmarks" aria-pressed="false"><i data-ic="Spline"></i></button>
+  </div>
+  <div id="liveTools" hidden><button id="flip" aria-label="Switch camera"><i data-ic="FlipHorizontal"></i></button><button id="freeze" aria-label="Pause tracking"><i data-ic="Pause"></i></button><button id="stop" aria-label="End mirror"><i data-ic="X"></i></button></div>
+  <p id="notice" role="status">Preparing 3D view…</p>
+  <div id="legend"><span id="backend"></span><span id="metric"></span></div>
+ </section>
+ <aside>
+  <div id="summary">
+   <div class="kicker">SOMA <span>/</span> BODY MIRROR</div>
+   <h1 id="headline">Reference layers</h1>
+   <p id="details">Explore anatomy fitted to the estimated shape of the example person.</p>
+  </div>
+  <div id="sourceActions">
+   <button id="build" class="primary"><i data-ic="ScanFace"></i>Photo to 3D</button>
+   <button id="open"><i data-ic="Layers"></i>Import</button>
+   <button id="more" aria-label="Model options"><i data-ic="Ellipsis"></i></button>
+  </div>
+  <div id="panel">
+   <div id="presets"></div>
+   <div id="groups" hidden><label for="part">Show structure</label><select id="part"></select></div>
+   <div class="slider"><label for="blend">Opacity</label><input type="range" id="blend" min="0" max="100" value="92"><output for="blend">92%</output></div>
+   <div id="cutrow" class="slider"><label for="cut">Section</label><input type="range" id="cut" min="0" max="100" value="100"><output for="cut">Full</output></div>
+  </div>
+  <div class="info"><p id="provenance"></p><button id="methods">Model details <i data-ic="ChevronRight"></i></button></div>
+ </aside>
+</main>
+<dialog id="popup"><div class="heading"><h2 id="title"></h2><button id="dismiss" aria-label="Close"><i data-ic="X"></i></button></div><div id="contents"></div></dialog>
+<input hidden id="importData" type="file" accept=".json,.ply,.xyz">
+<input hidden id="inputMovie" type="file" accept="video/*">
+<input hidden id="inputPic" type="file" accept="image/jpeg,image/png,image/webp,image/heic,.heif,.heic">
+<input hidden id="takePic" type="file" accept="image/*" capture="environment">
+<noscript>Enable JavaScript to load Body Mirror.</noscript>
+</body></html>

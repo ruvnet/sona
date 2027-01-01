@@ -1,0 +1,8 @@
+9a3442b79acaf4fbc7c2e07b7e2d8f84af9bb3871bf08a69d80304ab00640e9a  dist/photo/pose/CONVERTER.txt
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  dist/photo/pose/LICENSE.txt
+7af3f8679955683df2cd8513957d3ea5ed8f169f9f89987dafd160c443569eb0  dist/photo/pose/NOTICE.txt
+bf97bc10d9c8a11200b0190ed64ce039b6252f1aff7cb552aca99b3d191c2f34  dist/photo/pose/movenet-lightning.bin
+df8cbde44d00f533ccc4916a7c6ebc17316532fb3fadad114ec667fef22872e9  dist/photo/pose/movenet-lightning.json
+77ebb28a6d34f371dbbf2086b7f2de8994acd8ea5a3cf1fa24d2c26c840cac7b  dist/photo/pose/tfjs-backend-wasm-simd.wasm
+70a5d516060464e5269f01c74bac1772d6b8ab6cb612acf16b5cdaf61f78d892  dist/photo/pose/tfjs-backend-wasm.wasm
+e179a8cbf36e8aed3b20884d57c55f80b011a0c2d1f60f87baf92f7c8c8fffa4  dist/photo/pose/worker.js

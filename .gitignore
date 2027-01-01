@@ -7,3 +7,5 @@ __pycache__/
 *.nii
 *.nii.gz
 *.soma
+/dist/mirror/instant/ort-wasm-simd-threaded.wasm
+.venv/

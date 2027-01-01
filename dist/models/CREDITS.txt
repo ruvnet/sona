@@ -1,0 +1,59 @@
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+BodyParts3D, Copyright© The Database Center for Life Science, licensed under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Source and provenance
+
+BodyParts3D version 4.0 (IS-A hierarchy, OBJ 99)
+https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20130619/README_e.html
+https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip
+SHA256 ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793
+
+BodyParts3D version 3.0 (OBJ 99). Left lung lobes FMA7370 and FMA7371.
+Right lung lobes FMA7333, FMA7337 and FMA7383.
+https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/README_e.html
+https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/BodyParts3D_3.0_obj_99.zip
+SHA256 5ca7f9c4e1663174dfedc8d5a4e8f7efdc7779fd3df307c2c85a4f768ccc5edc
+
+Modifications
+
+Selected and grouped anatomical elements into named structures and seven layers.
+Source IDs for each display structure appear in sources.json. Some structures are
+composites. For these the mesh ID identifies one constituent, not the entire group.
+Adjusted four paired labels to agree with source coordinate orientation
+(FJ1469 and FJ1469M, FJ3493 and FJ3589, FJ2742 and FJ2754, FJ1735 and FJ1736).
+Omitted FJ2190 and removed stray contralateral geometry in FJ1340, FJ1368, FJ1595.
+Converted coordinates from millimetres to metres with the following transform.
+[x, y, z] maps to [x, z + 78.1112, -y - 100] / 1000.
+Reduced selected surfaces using quadric simplification and resampled normals.
+Exported as glTF 2.0 binary with 15 bit positions, 8 bit normal quantization and
+EXT_meshopt_compression. The viewer adds independent material colors and shading.
+
+Expansion in SOMA 5
+
+The 2,180 source elements are represented by 1,531 selectable meshes. The
+groups.json manifest preserves nine combined views using child identifiers.
+A child starting with part_ maps to the original ID in sources.json. Whole
+organ identifiers remain stable across this change.
+
+The brain is divided into 93 displayed structures from 106 source elements.
+Paired halves without distinct labels were combined. Stria terminalis combines
+FJ1778 and FJ1825 because FJ1825 spans both sides. The superior colliculus
+brachia were relabeled to agree with the side of the source geometry. The
+central canal shows only a short segment. The cord itself is not included.
+
+Heart chambers show the modeled cavities. The wall of
+the ventricles remains one structure. Retina denotes the optic part. The lung
+lobes use their version 3.0 source data. The small intestine group follows the
+prior convention of displaying the duodenum separately. The liver omits two
+near duplicate overlapping shells (FJ1858 and FJ2409). Two surfaces in its
+posterior right region (FJ2822 and FJ2823) are displayed together without
+assigning individual segment numbers. These reference surfaces have no
+validation for planning surgery.
+
+Educational reference only. This atlas is a selection from a reference body.
+Nervous anatomy is limited to the brain and selected cranial structures.
+Meshes are approximations. Small parts, labels and surfaces may be incomplete.
+No MRI is registered to this body. The source authors do not endorse the viewer.
+
+The anatomy thumbnails are rendered from the same geometry with custom shading.

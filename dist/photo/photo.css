@@ -1,0 +1,131 @@
+#photoStudio{--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:auto minmax(0,1fr);background:#050c15;color:var(--ink);padding:var(--safeT) env(safe-area-inset-right) 0 env(safe-area-inset-left);overscroll-behavior:none}
+#photoStudio button{min-height:44px;min-width:44px;font-size:14px;font-weight:550;gap:8px;padding:0 13px;border-radius:12px;white-space:nowrap;background:#122536;box-shadow:inset 0 0 0 1px #284357;color:#d5eafa}
+#photoStudio button[aria-pressed=true],#photoStudio button:hover:not(:disabled){color:#7cefff;box-shadow:inset 0 0 0 1px #57defe95;background:#113448}
+#photoStudio button:active{transform:scale(.97)}
+#photoStudio .ic{height:20px;width:20px}
+.phHead,.phPick,.phSmall,.phActions,.phLine,.phHeading,#phPresets{display:flex;align-items:center;gap:10px}
+.phHead{height:68px;background:#081320;border-bottom:1px solid var(--edge);padding:0 21px;gap:15px}
+.phHead h1,#photoStudio h2{font:620 22px Space,Inter;letter-spacing:-.02em}
+.phHead h1{flex:1}
+#photoStudio #photoClose,#photoStudio #phHelp,#photoStudio #phDismiss{color:#aac5d8;background:none;box-shadow:none;padding:0}
+#photoStudio #photoExport{color:var(--a);background:#133242;box-shadow:inset 0 0 0 1px #1d5266}
+.phLayout{display:grid;min-height:0;grid-template-columns:minmax(0,1fr) clamp(365px,31vw,456px);overflow:hidden}
+#phFrame{position:relative;isolation:isolate;overflow:hidden;user-select:none;touch-action:none;min-height:0;cursor:grab;background:radial-gradient(ellipse at center,#10364b,#071420 70%,#050d16)}
+#phFrame:active{cursor:grabbing}
+#phFrame:before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,#66d7f00a 1px,transparent 1px),linear-gradient(to bottom,#66d7f00a 1px,transparent 1px);background-size:44px 44px}
+#phView,#phBase,#phOverlay{position:absolute;top:0;left:0;transform-origin:0 0;pointer-events:none}
+#phView{overflow:hidden;box-shadow:0 0 88px #0006}
+#phBase canvas,#phOverlay{display:block}
+#phBadge,#phHint,#phDrop,.phLens{position:absolute;z-index:2}
+#phBadge,#phHint{color:#f1f9ff;background:#031222dc;border:1px solid #cae6fc39;padding:9px 13px;font-size:13px;border-radius:10px;pointer-events:none}
+#phBadge{top:18px;left:18px}
+#phHint{bottom:18px;left:50%;max-width:85%;transform:translateX(-50%);width:max-content;text-align:center;font-size:14px;line-height:1.4}
+#phDrop{inset:8px;background:#072133ed;display:grid;place-items:center;border:2px dashed var(--a);border-radius:20px;font-size:20px;pointer-events:none}
+.phLens{top:18px;right:18px;display:grid;gap:8px}
+#photoStudio .phLens button{padding:0;background:#061625d9;box-shadow:inset 0 0 0 1px #b7ecff42;color:#fff}
+#photoStudio #phCompare{margin-bottom:10px}
+.phPanel{display:flex;flex-direction:column;padding:30px clamp(20px,2vw,36px) calc(28px + var(--safeB));background:linear-gradient(135deg,#0c1c2b,#091421);overflow:auto;overscroll-behavior:contain;border-left:1px solid var(--edge)}
+#phNormal,#phAdjust{margin:auto 0}
+.phAbout,#phNotes p,.phAdvice{color:#a9bdca;font-size:16px;line-height:1.5;margin:10px 0 21px}
+.phNote{font-size:14px;margin:18px 0 0}
+#photoStudio #phUpload,#photoStudio #phDone{background:#62e2fa;color:#041b27;box-shadow:inset 0 0 0 1px #9df4ff;font-weight:680;flex:1}
+#photoStudio #phDone{flex:0}
+#photoStudio #phRemove{padding:0;color:#ffb0a6}
+.phPick,.phActions{gap:8px}
+.phSmall{gap:5px;font-size:12px;color:#a4bfcd;justify-content:center;margin-top:3px;line-height:1.4;flex-wrap:wrap}
+#photoStudio .phSmall .ic{width:15px;height:15px;color:#8bdae6}
+#photoStudio #phHelp{min-width:36px;min-height:40px}
+#photoStudio #phHelp .ic{width:18px;height:18px}
+.phRowLabel{font:13px Mono;color:#a2c5d4;letter-spacing:.1em;text-transform:uppercase;border-top:1px solid #293f50;margin:12px 0 14px;padding-top:22px}
+#phSystems{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#photoStudio #phSystems button{flex-direction:column;padding:8px 0 10px;gap:4px;font-size:14px;font-weight:500;min-width:0}
+#phSystems img{width:100%;height:clamp(40px,6.8vh,76px);object-fit:contain;pointer-events:none}
+.phLine{height:52px;gap:13px}
+#phNormal .phLine{margin:10px 0}
+.phLine label{font-size:14px;color:#d7eaf6;width:56px}
+#photoStudio input[type=range]{min-width:0;flex:1;height:44px;accent-color:#6adef7;-webkit-appearance:none;appearance:none;cursor:pointer;margin:0;touch-action:pan-y;background:none}
+.phLine output{width:45px;text-align:right;color:#8fecff;font:14px Mono}
+.phActions button{flex:1}
+.phHeading{justify-content:space-between;margin-bottom:22px;font-size:17px}
+#phPresets{gap:5px}
+#photoStudio #phPresets button{padding:0 9px;flex:1;font-size:14px}
+.phAdvice{margin:16px 0 10px;font-size:14px}
+#phAdjust .phActions{margin-top:15px}
+#phNotes{width:min(94%,504px);max-height:85dvh;padding:20px}
+#phNotes a{color:var(--a)}
+#phNotes p{font-size:15px;margin:12px 0}
+@media(max-width:760px) and (min-height:501px),(max-width:579px){
+ .phLayout{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
+ .phHead{height:53px;padding:0 8px;gap:6px}
+ .phHead h1{font-size:18px}
+ #photoStudio #photoExport{padding:0 11px}
+ .phPanel{padding:11px 14px calc(10px + var(--safeB));border:1px solid var(--edge);border-radius:19px 19px 0 0;z-index:3;max-height:52dvh;overflow-y:auto}
+ #phNormal h2,.phRowLabel,.phAbout{display:none}
+ .phPick button,.phActions button{flex:1}
+ .phPick #phRemove{flex:0 0 44px}
+ #photoStudio #phUpload{flex:1.3}
+ #phSystems{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #photoStudio #phSystems button{font-size:clamp(10px,3.1vw,13px);padding:5px 0 6px;border-radius:9px;gap:3px}
+ #phSystems img{height:clamp(28px,4.7dvh,44px)}
+ .phLine{height:44px}
+ #phNormal .phLine{margin:3px 0}
+ .phSmall{margin:0;font-size:12px;gap:3px}
+ #photoStudio #phHelp{min-width:32px;min-height:37px}
+ .phLens{top:9px;right:9px;gap:4px}
+ #phBadge{top:10px;left:10px;font-size:12px}
+ #phHint{bottom:9px;width:max-content;max-width:84%;background:#071728eb}
+ .phHeading{margin-bottom:8px;font-size:16px}
+ .phAdvice{margin:8px auto 2px;font-size:13px;text-align:center}
+ #phAdjust .phActions{margin:3px 0 0}
+ #photoStudio #phPresets button{padding:0 6px;font-size:13px}
+ #photoStudio #phCamera{flex:1}
+ #photoStudio button{padding:0 10px}
+}
+@media(max-height:640px) and (max-width:579px), (max-width:370px){
+ .phPanel{padding:7px 8px calc(6px + var(--safeB))}
+ .phSmall{font-size:11px;gap:2px}
+ .phHead{height:48px}
+ #phNormal .phLine{margin:0}
+ #photoStudio button{font-size:13px;gap:5px;padding:0 7px}
+ #photoStudio #phHelp{min-height:32px;min-width:30px}
+ .phAdvice{font-size:12px}
+ #phSystems img{height:26px}
+}
+@media(max-height:500px) and (min-width:580px){
+ .phHead{height:46px}
+ .phLayout{grid-template-columns:minmax(0,1fr) minmax(335px,45%)}
+ .phPanel{padding:8px 10px calc(6px + var(--safeB))}
+ #phNormal h2,.phRowLabel,.phAbout{display:none}
+ #phSystems{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #photoStudio #phSystems button{font-size:11px;padding:5px 0}
+ #phSystems img{height:30px}
+ #phNormal .phLine,.phAdvice,.phHeading,#phAdjust .phActions{margin:3px 0}
+ .phLine{height:40px}
+ .phLens{top:8px;right:8px;gap:4px}
+ #phBadge{top:10px;left:10px}
+}
+@media(min-width:761px) and (max-width:1080px) and (min-height:501px){.phLayout{grid-template-columns:minmax(0,1fr) 332px}.phPanel{padding-left:15px;padding-right:15px}.phSmall{gap:3px;font-size:11px}#photoStudio button{padding:0 9px}}
+#phPins{position:absolute;inset:0;pointer-events:none;z-index:1}
+#phPins a{position:absolute;display:flex;align-items:center;justify-content:center;height:42px;pointer-events:auto;border-radius:11px;box-shadow:0 0 0 1px #87dfff87 inset,0 3px 11px #0002;color:#e3fbff;background:#062134ee;text-decoration:none;font-size:13px;font-weight:540}
+#phPins a:hover{background:#0d465d}
+.phLeader{height:2px;background:#7ae0ff;position:absolute;transform-origin:0 50%;box-shadow:0 1px 4px #092533ad}
+.phLeader:before{content:"";position:absolute;left:-5px;top:-4px;width:6px;height:6px;background:#031728;border:2px solid #85f3ff;border-radius:50%;box-shadow:0 0 0 3px #0e344660}
+#photoStudio #phLabels{font:630 15px Space}
+#photoStudio #phLabels[aria-pressed=true]{background:#10445e;color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+#photoStudio #phCompare{margin:0}
+#photoStudio #phLabels{margin-bottom:6px}
+#photoStudio .phLine input{background:transparent;background-image:none}
+#photoStudio input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#57d6ed var(--p),#284555 var(--p));box-shadow:none}
+#photoStudio input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px;border:3px solid #57d6ed;background:#e4faff}
+#photoStudio #phDone{min-width:62px}
+#photoStudio #photoClose:focus:not(:focus-visible){outline:0}
+@media(max-height:590px) and (max-width:579px){
+ .adjustPhoto #phLabels,.adjustPhoto #phCenter{display:none}
+ #photoStudio .phLens{gap:3px}
+ #photoStudio #phLabels{margin-bottom:0}
+ .phAdvice{margin:3px auto}
+ #phAdjust .phLine{height:40px}
+}
+#photoStudio .toMirror{display:flex;align-items:center;justify-content:center;color:#73deff;text-decoration:none;font-size:13px;min-height:39px}
+@media(max-width:620px) and (max-height:680px){#photoStudio .toMirror{display:none}}
+#photoStudio #toMirror{display:flex;color:#7ee9fa;margin-top:8px;width:100%;min-height:40px;font-size:13px}

@@ -1,0 +1,30 @@
+#labelPanel{grid-column:2}
+#labelPanel .row{margin:0}
+#labelPanel .row button,#jumpLabels{padding:5px 10px;color:#9beafa;font-size:13px}
+#jumpLabels{min-width:48px;max-width:150px;min-height:32px;line-height:1.1;overflow-wrap:anywhere}
+#lblEngine{color:#a8c6db;font-size:13px}
+#labelPanel .sample{display:flex;gap:10px;font-size:13px;justify-content:space-between;align-items:center;margin:9px 0}
+#lblCursor{text-align:right;overflow-wrap:anywhere}
+#labelPanel .slider{margin-top:6px}
+#labelPanel input[type=range]{height:38px}
+#lblSearch{width:100%;border:1px solid #325168;color:var(--title);background:#071521;padding:9px 11px;border-radius:8px;font:inherit;font-size:16px}
+#labelList{margin:7px 0;max-height:clamp(128px,32vh,360px);overflow:auto;scrollbar-width:thin}
+#labelList button{display:grid;grid-template-columns:8px 1fr auto;text-align:left;width:100%;min-height:44px;padding:6px 7px;background:none;border:1px solid transparent;font-size:13px;color:#deeefa}
+#labelList button[aria-pressed=true],#labelList button:hover{background:#12324a;border-color:#3f7593}
+#labelList i{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+#labelList b{font-weight:500;overflow-wrap:anywhere;text-transform:capitalize}
+#labelList small{font-size:12px;color:var(--ink)}
+#labelPanel p{font-size:13px;line-height:1.45;margin:7px 0;color:#a8bfd0}
+#labelPanel #lblNotice{color:#ffcf88}
+#labelPanel>button{width:100%;min-height:42px;margin-top:8px}
+#labelPanel #compareLabels,#pairGo{background:#6ce4fc;color:#062131}
+#pairPicker label{display:block;font-size:15px;color:#cef3fd;margin-top:18px}
+#pairPicker input{width:100%;display:block;min-height:44px;border:1px solid #26475b;background:#081521;padding:8px;font:inherit;font-size:14px;border-radius:8px;margin-top:4px}
+#pairPicker input::file-selector-button{background:#164661;color:#cbf6ff;padding:8px 10px;border-radius:6px;border:0;cursor:pointer;margin-right:9px}
+#pairPicker summary{cursor:pointer;font-size:14px;color:var(--cyan);padding:10px 0}
+#pairPicker p{font-size:14px;color:#b6cede}
+#pairPicker a{color:#93e6ff}
+#pairPicker pre{white-space:pre-wrap;font-size:12px;line-height:1.45}
+#pairPicker .buttons>button{min-height:44px;flex:1}
+@media(max-width:900px) and (min-height:601px),(max-width:660px){#jumpLabels{max-width:90px;font-size:11px;min-height:38px;padding:3px 5px}#labelPanel{scroll-margin-top:86px}#labelList{max-height:220px}}
+#labelPanel #lblDetails{color:#b3ecff;padding:8px 10px;background:#102838;border-radius:6px}

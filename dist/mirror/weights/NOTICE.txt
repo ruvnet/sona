@@ -1,0 +1,1 @@
+InstantHMR by Naturalpad studio. Original ONNX files split into 12 MB blocks without model changes. Distributed under the SAM License (../instant/SAM.txt). https://huggingface.co/momolesang/InstantHMR

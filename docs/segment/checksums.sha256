@@ -1,0 +1,5 @@
+35d99622e2439834dcbf3e0705b76c99a8e25bd9d5f641889a26eeebefcd5848  dist/mri/segment-labels.bin
+e87c0dc1f6d635b7582afe41c7dcc529cc725343debdb7b73f5b5d70ccb4d143  dist/mri/segment-model.bin
+c2b99cfbb823f7a1ccf45c047151daf8ae7a901137f716c64f332454c6d6dcb1  dist/mri/segment-mr.bin
+790052a5db537acfe375ff10c555ff8898417f7cef0d45883a6de31a3f6d51b5  dist/mri/segment-study.bin
+38b583572f580e6d812f36573243e5dcd29a184ba1c84d5f4cdfe9370f176ed3  dist/mri/classes.js

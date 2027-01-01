@@ -1,0 +1,168 @@
+{
+  "schema": "soma.review.1",
+  "use": "Research only. Unvalidated for diagnosis or treatment.",
+  "source": "CT · Synthetic phantom",
+  "format": "phantom",
+  "modality": "CT",
+  "grid": {
+    "native": [
+      128,
+      112,
+      21
+    ],
+    "display": [
+      112,
+      128,
+      21
+    ],
+    "axes": "RAS",
+    "sourceTransform": "DICOM",
+    "spatialUnit": "mm",
+    "spacing": [
+      1.25,
+      0.875,
+      3.25
+    ],
+    "origin": [
+      -65,
+      -56.375,
+      -32.5
+    ],
+    "nativeToWorld": [
+      [
+        0,
+        1.25,
+        0
+      ],
+      [
+        -0.875,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3.25
+      ]
+    ],
+    "nativeOrigin": [
+      -65,
+      54.75,
+      -32.5
+    ],
+    "resampled": false,
+    "sampling": "nearest voxel",
+    "intensityUnit": "HU"
+  },
+  "cursor": {
+    "displayIndex": [
+      44,
+      76,
+      10
+    ],
+    "scaledValue": 2976
+  },
+  "display": {
+    "window": {
+      "center": 160,
+      "width": 1800,
+      "invert": false,
+      "preset": "file"
+    },
+    "tissueOverlay": null
+  },
+  "measurementConvention": "Display plane coordinates start at zero at bottom left. Slice numbers start at one. Region seeds are native indices starting at zero.",
+  "measurements": [
+    {
+      "type": "distance",
+      "plane": "Axial",
+      "slice": 11,
+      "points": [
+        [
+          17,
+          75
+        ],
+        [
+          44,
+          75
+        ]
+      ],
+      "distanceMm": 33.75,
+      "id": 3
+    },
+    {
+      "type": "angle",
+      "plane": "Axial",
+      "slice": 11,
+      "points": [
+        [
+          55,
+          101
+        ],
+        [
+          55,
+          63
+        ],
+        [
+          81,
+          63
+        ]
+      ],
+      "angleDeg": 90,
+      "id": 2
+    },
+    {
+      "type": "roi",
+      "plane": "Axial",
+      "slice": 11,
+      "points": [
+        [
+          24,
+          82
+        ],
+        [
+          36,
+          67
+        ]
+      ],
+      "stats": {
+        "n": 136,
+        "mean": 2976,
+        "sd": 0,
+        "min": 2976,
+        "max": 2976,
+        "unit": "HU",
+        "areaMm2": 148.75,
+        "validCells": 136,
+        "excludedCells": 0
+      },
+      "id": 1
+    }
+  ],
+  "region": {
+    "method": "6 connected native voxels",
+    "seed": [
+      51,
+      30,
+      10
+    ],
+    "seedValue": 2976,
+    "lower": 2976,
+    "upper": 2976,
+    "voxelCount": 5785,
+    "volume": 20563.8671875,
+    "unit": "mm³",
+    "touchesBoundary": false,
+    "visible": true
+  },
+  "limitations": [
+    "Measurements are estimates. Verify source units and orientation.",
+    "A regular stack can still be incomplete. No registration with the atlas.",
+    "No diagnosis, disease prediction or exclusion."
+  ],
+  "syntheticReference": {
+    "voxels": 301056,
+    "reference": "SimpleITK / GDCM",
+    "sha256": "191004d4afaa7b9a6164d58a86cf0bb3fcfddff2687747f5c557e0bf96aeaa0e"
+  }
+}

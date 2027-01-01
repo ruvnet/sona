@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060f19"><title>SOMA | Body Explorer</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="measure.css">
+<link rel="preload" href="fonts/body.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"./vendor/three.webgpu.min.js","three/webgpu":"./vendor/three.webgpu.min.js","three/tsl":"./vendor/three.tsl.min.js"}}</script>
+<script type="module" src="launch.js"></script>
+<script>
+{
+ const imaging=['#imaging','#phantom','#segments'].includes(location.hash);
+ const modules=location.hash==='#photo'?['photo/index.js','photo/warp.js']:imaging?['mri/index.js','mri/volume.js','mri/window.js']:['app.js','engine.js','vendor/three.core.min.js','vendor/three.webgpu.min.js'];
+ for(const path of modules){
+   const link=document.createElement('link');link.rel='modulepreload';link.href='./'+path;
+   document.head.append(link);
+ }
+}
+</script>
+<link rel="stylesheet" href="learn/study.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="photo/photo.css"></head><body>
+<div id="app">
+<header>
+<div class="brand"><img src="mark.svg" width="36" alt=""><b>SOMA</b><span>Body Explorer</span></div>
+<nav class="pill"><button id="atlas" class="on" aria-pressed="true"><i data-i="Box"></i>3D Atlas</button><button id="brainTab" disabled><i data-i="Brain"></i>Brain</button><button id="organsTab" disabled><i data-i="Heart"></i>Organs</button><button id="functionsTab" disabled><i data-i="Activity"></i>Functions</button><button id="photoTab"><i data-i="ScanFace"></i>Photo</button><button id="mri"><i data-i="ScanLine"></i>CT &amp; MRI</button><button id="tours" disabled><i data-i="CirclePlay"></i>Tours</button></nav>
+<div class="toptools"><button id="mirrorTab" title="Open Body Mirror"><i data-i="ScanHeart"></i>Mirror</button><button id="search" aria-label="Search anatomy"><i data-i="Search"></i><span>Search anatomy</span><kbd>⌘ K</kbd></button><button id="phoneImaging" aria-label="CT and MRI"><i data-i="ScanLine"></i></button><button id="phoneMenu" aria-label="More tools and tours"><i data-i="Menu"></i></button><button id="saves" aria-label="Saved views" disabled><i data-i="Bookmark"></i></button><button id="config" aria-label="Viewer settings"><i data-i="Settings2"></i></button><button id="full" aria-label="Full screen"><i data-i="Maximize"></i></button></div>
+</header>
+<main>
+<div id="field"><div id="halo"></div><div id="dust"></div><div id="rings"></div><div id="grid"></div></div>
+<div id="stage" tabindex="0" aria-label="3D anatomy. Drag to rotate, pinch or scroll to zoom, select a structure for details."></div>
+<div id="sweep"></div><div id="pins"></div>
+<div id="loader" role="status"><img src="mark.svg" alt=""><span>Preparing atlas</span><progress></progress></div>
+<aside id="layers" class="panel">
+<div class="title"><i data-i="Layers"></i><h2>Body systems</h2><button id="resetLayers" aria-label="Reset layers"><i data-i="RotateCcw"></i></button><button id="hideLayers" aria-label="Close systems"><i data-i="X"></i></button></div>
+<div id="rows"></div>
+<div class="opacity"><div><label for="alpha">Opacity</label><output id="percent" for="alpha"></output></div><input id="alpha" type="range" min="0" max="100"></div>
+<div id="looks" role="group" aria-label="Rendering style">
+<button data-look="atlas" aria-pressed="true"><img data-atlas="thumb/style-atlas.png" alt="">Atlas</button>
+<button data-look="xray" aria-pressed="false"><img data-atlas="thumb/style-xray.png" alt="">X ray</button>
+<button data-look="natural" aria-pressed="false"><img data-atlas="thumb/style-natural.png" alt="">Natural</button>
+</div></aside>
+<button id="openLayers" class="panel" aria-label="Body systems"><i data-i="Layers"></i><span>Layers</span></button>
+<button id="phoneTools" class="panel" aria-label="View tools"><i data-i="SlidersHorizontal"></i>Tools</button>
+<div id="axis"><svg viewBox="0 0 96 96" width="100%" aria-hidden="true"></svg></div>
+<div id="toolbox" class="panel">
+<button id="orbit" class="on" aria-label="Rotate model"><i data-i="Orbit"></i></button>
+<button id="pan" aria-label="Pan view"><i data-i="Hand"></i></button>
+<span></span>
+<button id="labels" class="on" aria-label="Toggle labels"><i data-i="Tags"></i></button>
+<button id="distance" aria-label="Measure model distance"><i data-i="Ruler"></i></button>
+<button id="cut" aria-label="Cutaway plane"><i data-i="SquareStack"></i></button>
+<button id="spin" aria-label="Auto rotate"><i data-i="Rotate3D"></i></button>
+</div>
+<section id="section" class="panel" hidden>
+<div class="topline"><h2>Cutaway</h2><output id="pos" for="slice"></output><button id="uncut" aria-label="Close cutaway"><i data-i="X"></i></button></div>
+<div id="planes"><button id="px">Sagittal</button><button id="py">Axial</button><button id="pz">Coronal</button></div>
+<div class="sliceRow"><button id="scan" aria-label="Sweep cutaway"><i data-i="Play"></i></button><input id="slice" type="range" min="0" max="1000" value="500" aria-label="Cutaway depth"></div></section>
+<div id="measureBar" class="strip panel" hidden><i data-i="Ruler"></i><div><b id="measureTitle"></b><small id="measureText" aria-live="polite"></small></div><button id="resetMeasure" aria-label="Clear points"><i data-i="RotateCcw"></i></button><button id="endMeasure" aria-label="End measurement"><i data-i="X"></i></button></div>
+<div id="cycleBar" class="strip panel" hidden><button id="playCycle" aria-label="Pause motion"><i data-i="Pause"></i></button><div><b id="cycleName"></b><small>Illustrative motion</small></div><input type="range" id="phase" aria-label="Animation phase" min="0" max="1000"><button id="speed" aria-label="Change playback speed">1×</button><button id="endCycle" aria-label="Close motion panel"><i data-i="X"></i></button></div>
+<section id="journey" class="panel" hidden>
+<div class="topline"><div class="eyebrow" id="tourName"></div><button id="endTour" aria-label="Exit tour"><i data-i="X"></i></button></div>
+<div id="chapters"></div>
+<div id="caption" aria-live="polite"><h2 id="topic"></h2><p id="narrative"></p></div>
+<div id="transport"><button id="prev" aria-label="Previous stop"><i data-i="SkipBack"></i></button><button id="playTour" aria-label="Pause tour"></button><button id="next" aria-label="Next stop"><i data-i="SkipForward"></i></button><span id="tourIndex"></span><button id="inspect">Explore here <i data-i="ScanEye"></i></button></div>
+</section>
+<section id="detail" class="panel" hidden></section>
+<div id="controls" class="panel">
+<button id="less" aria-label="Zoom out"><i data-i="Minus"></i></button><button id="zoom" aria-label="Reset zoom">100%</button><button id="more" aria-label="Zoom in"><i data-i="Plus"></i></button><span></span>
+<button id="view" aria-expanded="false"><i data-i="Box"></i><b>Front</b><i data-i="ChevronDown"></i></button><span></span>
+<button id="fit" aria-label="Fit whole body"><i data-i="Maximize2"></i></button>
+<button id="home" aria-label="Reset view"><i data-i="RotateCcw"></i></button>
+<div id="views" class="panel" hidden></div>
+</div>
+<div id="toast" hidden role="status"></div>
+<section id="learn" hidden aria-label="Interactive anatomy"></section></main>
+<footer><div><em></em><span id="backend">Initializing</span><u></u><span id="count"></span></div><div class="tips"><i data-i="Orbit"></i> Drag to rotate <i data-i="Hand"></i> Shift + drag to pan <i data-i="Mouse"></i> Scroll to zoom</div><button id="about"><i data-i="Info"></i> Atlas info</button></footer>
+</div>
+<dialog id="modal"></dialog><div id="studio" hidden></div><section id="photoStudio" role="region" aria-label="Photo overlay" hidden></section>
+
+</body></html>
